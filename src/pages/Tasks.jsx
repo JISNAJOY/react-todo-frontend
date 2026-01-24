@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
+import '../styles.css';
 
 function Tasks() {
   const [tasks, setTasks] = useState([]);
@@ -37,8 +38,11 @@ function Tasks() {
   };
 
   return (
-    <div>
-      <h2>My Tasks</h2>
+    <div className="container">
+      <div className="header">
+        <h1>My Tasks</h1>
+        <button className="logout-btn">Logout</button>
+      </div>
 
       <input
         placeholder="Title"
