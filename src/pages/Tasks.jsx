@@ -41,33 +41,44 @@ function Tasks() {
     <div className="container">
       <div className="header">
         <h1>My Tasks</h1>
-        <button className="logout-btn">Logout</button>
       </div>
 
-      <input
-        placeholder="Title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <textarea
-        placeholder="Description"
-        value={description}
-        onChange={e => setDescription(e.target.value)}
-      />
-      <button onClick={addTask}>Add</button>
+      <div className="task-form">
+        <input
+            type="text"
+            placeholder="Title"
+            value={title}
+            onChange={e => setTitle(e.target.value)}
+        />
 
-      {tasks.map((task) => (
-        <div key={task.id}>
-          <input
-            type="checkbox"
-            checked={task.is_completed}
-            onChange={() => toggle(task)}
-          />
-          {task.title}
-          {task.description}
-          <button onClick={() => remove(task.id)}>Delete</button>
-        </div>
-      ))}
+        <textarea
+            placeholder="Description"
+            value={description}
+            onChange={e => setDescription(e.target.value)}
+        />
+
+        <button onClick={addTask}>Add Task</button>
+      </div>
+      <div className="task-list">
+        {tasks.map(task => (
+            <div key={task.id} className="task-item">
+            <input
+                type="checkbox"
+                checked={task.is_completed}
+                onChange={() => toggle(task)}
+            />
+
+            <div className="task-text">
+                <strong>{task.title}</strong>
+                <p>{task.description}</p>
+            </div>
+
+            <button onClick={() => deleteTask(task.id)}>
+                Delete
+            </button>
+            </div>
+        ))}
+      </div>
     </div>
   );
 }
