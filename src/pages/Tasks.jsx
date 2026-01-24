@@ -4,10 +4,11 @@ import api from '../api/axios';
 function Tasks() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
 
   const loadTasks = async () => {
     const res = await api.get('/v1/tasks');
-    setTasks(res.data.data);
+    setTasks(res.data);
   };
 
   useEffect(() => {
@@ -15,13 +16,16 @@ function Tasks() {
   }, []);
 
   const addTask = async () => {
-    await api.post('/v1/tasks', { title });
+    await api.post('/v1/tasks', { title, description });
     setTitle('');
+    setDescription('');
     loadTasks();
   };
 
   const toggle = async (task) => {
     await api.put(`/v1/tasks/${task.id}`, {
+      title: task.title,
+      description: task.description,
       is_completed: !task.is_completed,
     });
     loadTasks();
@@ -37,9 +41,14 @@ function Tasks() {
       <h2>My Tasks</h2>
 
       <input
-        placeholder="New task"
+        placeholder="Title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
+      />
+      <textarea
+        placeholder="Description"
+        value={description}
+        onChange={e => setDescription(e.target.value)}
       />
       <button onClick={addTask}>Add</button>
 
@@ -51,6 +60,7 @@ function Tasks() {
             onChange={() => toggle(task)}
           />
           {task.title}
+          {task.description}
           <button onClick={() => remove(task.id)}>Delete</button>
         </div>
       ))}
