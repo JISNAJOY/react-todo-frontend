@@ -7,6 +7,10 @@ function Tasks() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
 
+  const [editingTask, setEditingTask] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+
+
   const loadTasks = async () => {
     const res = await api.get('/v1/tasks');
     setTasks(res.data);
@@ -30,6 +34,33 @@ function Tasks() {
       is_completed: !task.is_completed,
     });
     loadTasks();
+  };
+
+// Open edit modal
+  const openEditModal = (task) => {
+    setEditingTask(task);
+    setTitle(task.title);
+    setDescription(task.description ?? "");
+    setShowModal(true);
+  };
+
+  // Update task
+  const updateTask = async () => {
+    await api.patch(`/v1/tasks/${editingTask.id}`, {
+      title,
+      description
+    });
+
+    closeModal();
+    loadTasks();
+  };
+
+   // Close modal
+  const closeModal = () => {
+    setShowModal(false);
+    setEditingTask(null);
+    setTitle("");
+    setDescription("");
   };
 
   const remove = async (id) => {
@@ -72,13 +103,42 @@ function Tasks() {
                 <strong>{task.title}</strong>
                 <p>{task.description}</p>
             </div>
-
-            <button onClick={() => deleteTask(task.id)}>
+            
+            <button onClick={() => openEditModal(task)}>
+                Edit
+            </button>
+            <button onClick={() => remove(task.id)}>
                 Delete
             </button>
             </div>
         ))}
       </div>
+        {/* EDIT MODAL */}
+        {showModal && (
+            <div className="modal-overlay">
+            <div className="modal">
+                <h2>Edit Task</h2>
+
+                <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                />
+
+                <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                />
+
+                <div className="modal-actions">
+                <button onClick={updateTask}>Save</button>
+                <button className="cancel" onClick={closeModal}>
+                    Cancel
+                </button>
+                </div>
+            </div>
+            </div>
+        )}
     </div>
   );
 }
