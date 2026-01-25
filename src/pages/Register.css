@@ -1,0 +1,77 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* PAGE BACKGROUND */
+.register-page {
+  min-height: 100%;
+  background: #f5f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD */
+.register-card {
+  background: white;
+  padding: 32px;
+  width: 360px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* TITLE */
+.register-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* INPUTS */
+.register-card input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
+/* INPUT FOCUS */
+.register-card input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* BUTTON */
+.register-card button {
+  width: 100%;
+  padding: 10px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* BUTTON HOVER */
+.register-card button:hover {
+  background: #1e4fd6;
+}
+
+/* FOOTER TEXT */
+.register-footer {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.register-footer a {
+  color: #2563eb;
+  text-decoration: none;
+}

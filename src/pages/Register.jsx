@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import api from '../api/axios';
 import { useNavigate } from 'react-router-dom';
+import './Register.css';
 
 function Register() {
   const [name, setName] = useState('');
@@ -16,15 +17,24 @@ function Register() {
 
   return (
     <form onSubmit={submit}>
-      <h2>Register</h2>
-      <input placeholder="Name" onChange={(e) => setName(e.target.value)} />
-      <input placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
-      <input
-        type="password"
-        placeholder="Password"
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <button>Register</button>
+        <div className="register-page">
+            <div className="register-card">
+                <h2>Create Account</h2>
+
+                <input placeholder="Name" onChange={(e) => setName(e.target.value)} />
+                <input placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
+                <input
+                    type="password"
+                    placeholder="Password"
+                    onChange={(e) => setPassword(e.target.value)}
+                />
+                <button>Register</button>
+              <div className="register-footer">
+          Already have an account? <a href="/login">Login</a>
+        </div>
+      </div>
+    </div>
+
     </form>
   );
 }
