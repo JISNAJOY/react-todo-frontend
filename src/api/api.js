@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://laravel-todo-app-xkg0.onrender.com/",
+  baseURL: "https://laravel-todo-app-xkg0.onrender.com/api",
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
